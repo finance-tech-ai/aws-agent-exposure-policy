@@ -1,0 +1,41 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ListRolesAndUsers",
+      "Effect": "Allow",
+      "Action": ["iam:ListRoles", "iam:ListUsers"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ReadRoles",
+      "Effect": "Allow",
+      "Action": ["iam:GetRole"],
+      "Resource": "arn:aws:iam::<ACCOUNT_ID>:role/*"
+    },
+    {
+      "Sid": "SimulateRolesAndUsers",
+      "Effect": "Allow",
+      "Action": ["iam:SimulatePrincipalPolicy"],
+      "Resource": ["arn:aws:iam::<ACCOUNT_ID>:role/*", "arn:aws:iam::<ACCOUNT_ID>:user/*"]
+    },
+    {
+      "Sid": "ReadUserKeysAndConsoleAccess",
+      "Effect": "Allow",
+      "Action": ["iam:ListAccessKeys", "iam:GetAccessKeyLastUsed", "iam:GetLoginProfile"],
+      "Resource": "arn:aws:iam::<ACCOUNT_ID>:user/*"
+    },
+    {
+      "Sid": "DiscoverEcsServicesAndProductionTags",
+      "Effect": "Allow",
+      "Action": ["ecs:ListClusters", "ecs:ListServices", "ecs:ListTagsForResource"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "LookupRecentCallers",
+      "Effect": "Allow",
+      "Action": ["cloudtrail:LookupEvents"],
+      "Resource": "*"
+    }
+  ]
+}
